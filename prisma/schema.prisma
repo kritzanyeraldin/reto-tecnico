@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id         String      @id @default(uuid())
+  name       String
+  price      Decimal     @db.Decimal(10, 2)
+  stock      Int
+  createdAt  DateTime    @default(now())
+  orderItems OrderItem[]
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  status    OrderStatus @default(CREATED)
+  total     Decimal     @db.Decimal(10, 2)
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice  Decimal @db.Decimal(10, 2)
+}
+
+model DomainEvent {
+  id             String       @id @default(uuid())
+  type           String
+  payload        Json
+  status         EventStatus  @default(PENDING)
+  retryCount     Int          @default(0)
+  nextRetryAt    DateTime?
+  idempotencyKey String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([status, nextRetryAt])
+  @@index([type])
+  @@unique([type, idempotencyKey])
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  FAILED
+  CANCELLED
+  SHIPPED
+}
+
+enum EventStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}

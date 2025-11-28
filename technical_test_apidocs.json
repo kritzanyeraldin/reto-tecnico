@@ -1,0 +1,646 @@
+{
+	"info": {
+		"_postman_id": "c8068e44-a9fd-4b41-9e96-333585f3ce53",
+		"name": "Technical Test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46600221"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{ttUri}}/health",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Ok",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ttUri}}/health",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "39"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"27-g4TI0UAlhFmncsxdKckCUaJcbSk\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 06:56:01 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"ok\",\n    \"data\": {\n        \"status\": \"ok\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Get order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{ttUri}}/api/orders/:orderId",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"api",
+						"orders",
+						":orderId"
+					],
+					"variable": [
+						{
+							"key": "orderId",
+							"value": "dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Retrieved order",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ttUri}}/api/orders/:orderId",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":orderId"
+							],
+							"variable": [
+								{
+									"key": "orderId",
+									"value": "dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "720"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2d0-x13b2vKBvozanwwCqV5oROmvBb0\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 06:59:01 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Order retrieved\",\n    \"data\": {\n        \"id\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n        \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n        \"status\": \"FAILED\",\n        \"total\": \"907.99\",\n        \"createdAt\": \"2025-11-28T06:16:53.265Z\",\n        \"items\": [\n            {\n                \"id\": \"5c1240e6-0d83-488b-b6b3-7e25aadae275\",\n                \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                \"quantity\": 1,\n                \"unitPrice\": \"129.99\"\n            },\n            {\n                \"id\": \"5446e581-04eb-4c3d-80c9-9206cc3a787e\",\n                \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                \"quantity\": 2,\n                \"unitPrice\": \"389\"\n            }\n        ],\n        \"user\": {\n            \"id\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n            \"name\": \"Grace Hopper\",\n            \"email\": \"grace.hopper@example.com\",\n            \"createdAt\": \"2025-11-28T05:07:43.994Z\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Get orders by user",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{ttUri}}/api/users/:userId/orders",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"api",
+						"users",
+						":userId",
+						"orders"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1",
+							"disabled": true
+						},
+						{
+							"key": "pageSize",
+							"value": "10",
+							"disabled": true
+						}
+					],
+					"variable": [
+						{
+							"key": "userId",
+							"value": "912b77b8-a440-4822-8c68-e9aca5a5b847"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Retrieved orders by user",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ttUri}}/api/users/:userId/orders",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"users",
+								":userId",
+								"orders"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "pageSize",
+									"value": "10",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "912b77b8-a440-4822-8c68-e9aca5a5b847"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2767"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"acf-1fCEyFhAVrIuP06Y/c6a89RDr+8\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 07:07:13 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Orders retrieved\",\n    \"data\": {\n        \"data\": [\n            {\n                \"id\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n                \"status\": \"CREATED\",\n                \"total\": \"1685.99\",\n                \"createdAt\": \"2025-11-28T06:48:06.000Z\",\n                \"items\": [\n                    {\n                        \"id\": \"2f052417-e7cf-4a88-aeb8-21f62d095617\",\n                        \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                        \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                        \"quantity\": 1,\n                        \"unitPrice\": \"129.99\"\n                    },\n                    {\n                        \"id\": \"5e1723d1-d7b3-4e3e-9008-455465bd7fd2\",\n                        \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                        \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                        \"quantity\": 4,\n                        \"unitPrice\": \"389\"\n                    }\n                ]\n            },\n            {\n                \"id\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n                \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n                \"status\": \"PAID\",\n                \"total\": \"907.99\",\n                \"createdAt\": \"2025-11-28T06:24:37.803Z\",\n                \"items\": [\n                    {\n                        \"id\": \"388ab987-9822-4f7e-b606-e9585c1488da\",\n                        \"orderId\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n                        \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                        \"quantity\": 1,\n                        \"unitPrice\": \"129.99\"\n                    },\n                    {\n                        \"id\": \"bd834640-0a2d-4286-af9c-f291c2dba9fd\",\n                        \"orderId\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n                        \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                        \"quantity\": 2,\n                        \"unitPrice\": \"389\"\n                    }\n                ]\n            },\n            {\n                \"id\": \"3a911bf4-aa64-453d-ab57-a6f441eef8ef\",\n                \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n                \"status\": \"PAID\",\n                \"total\": \"907.99\",\n                \"createdAt\": \"2025-11-28T06:24:02.538Z\",\n                \"items\": [\n                    {\n                        \"id\": \"b9eebcc5-29b5-47d1-9a99-faec20789c66\",\n                        \"orderId\": \"3a911bf4-aa64-453d-ab57-a6f441eef8ef\",\n                        \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                        \"quantity\": 1,\n                        \"unitPrice\": \"129.99\"\n                    },\n                    {\n                        \"id\": \"3b597c2f-8309-43e9-8a16-fa1699fb27d7\",\n                        \"orderId\": \"3a911bf4-aa64-453d-ab57-a6f441eef8ef\",\n                        \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                        \"quantity\": 2,\n                        \"unitPrice\": \"389\"\n                    }\n                ]\n            },\n            {\n                \"id\": \"ee55cb03-35c4-4a7e-90b3-014a23770f0b\",\n                \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n                \"status\": \"PAID\",\n                \"total\": \"907.99\",\n                \"createdAt\": \"2025-11-28T06:23:57.876Z\",\n                \"items\": [\n                    {\n                        \"id\": \"2f83d9d6-2b21-4c4d-bbb6-5f184ba17329\",\n                        \"orderId\": \"ee55cb03-35c4-4a7e-90b3-014a23770f0b\",\n                        \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                        \"quantity\": 1,\n                        \"unitPrice\": \"129.99\"\n                    },\n                    {\n                        \"id\": \"f37e80f2-fa39-4789-901f-76e616d7d641\",\n                        \"orderId\": \"ee55cb03-35c4-4a7e-90b3-014a23770f0b\",\n                        \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                        \"quantity\": 2,\n                        \"unitPrice\": \"389\"\n                    }\n                ]\n            },\n            {\n                \"id\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n                \"status\": \"FAILED\",\n                \"total\": \"907.99\",\n                \"createdAt\": \"2025-11-28T06:16:53.265Z\",\n                \"items\": [\n                    {\n                        \"id\": \"5c1240e6-0d83-488b-b6b3-7e25aadae275\",\n                        \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                        \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                        \"quantity\": 1,\n                        \"unitPrice\": \"129.99\"\n                    },\n                    {\n                        \"id\": \"5446e581-04eb-4c3d-80c9-9206cc3a787e\",\n                        \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                        \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                        \"quantity\": 2,\n                        \"unitPrice\": \"389\"\n                    }\n                ]\n            }\n        ],\n        \"pagination\": {\n            \"page\": 1,\n            \"pageSize\": 10,\n            \"total\": 5\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Create order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Idempotency-Key",
+						"value": "c1f4a3b2-5678-4c9d-8123-0abc123def45",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n    \"items\": [\n        {\n            \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n            \"quantity\": 1\n        },\n        {\n            \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n            \"quantity\": 4\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ttUri}}/api/orders",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"api",
+						"orders"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Created order",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Idempotency-Key",
+								"value": "c1f4a3b2-5678-4c9d-8123-0abc123def45",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n    \"items\": [\n        {\n            \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n            \"quantity\": 1\n        },\n        {\n            \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n            \"quantity\": 4\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ttUri}}/api/orders",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "733"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2dd-74/gwYnGbDr/g4MzH7ETi2CrsX0\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 06:48:06 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Order created successfully\",\n    \"data\": {\n        \"id\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n        \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n        \"status\": \"CREATED\",\n        \"total\": \"1685.99\",\n        \"createdAt\": \"2025-11-28T06:48:06.000Z\",\n        \"items\": [\n            {\n                \"id\": \"2f052417-e7cf-4a88-aeb8-21f62d095617\",\n                \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                \"quantity\": 1,\n                \"unitPrice\": \"129.99\"\n            },\n            {\n                \"id\": \"5e1723d1-d7b3-4e3e-9008-455465bd7fd2\",\n                \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                \"quantity\": 4,\n                \"unitPrice\": \"389\"\n            }\n        ],\n        \"user\": {\n            \"id\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n            \"name\": \"Grace Hopper\",\n            \"email\": \"grace.hopper@example.com\",\n            \"createdAt\": \"2025-11-28T05:07:43.994Z\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Pay order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Idempotency-Key",
+						"value": "c1f4a3b2-5678-4c9d-8123-0abc123def45",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n    \"items\": [\n        {\n            \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n            \"quantity\": 1\n        },\n        {\n            \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n            \"quantity\": 2\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ttUri}}/api/orders/:id/pay",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"api",
+						"orders",
+						":id",
+						"pay"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "0eb8ad7f-5f79-4313-b356-59cd1618f78c"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Paid order",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Idempotency-Key",
+								"value": "c1f4a3b2-5678-4c9d-8123-0abc123def45",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n    \"items\": [\n        {\n            \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n            \"quantity\": 1\n        },\n        {\n            \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n            \"quantity\": 2\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ttUri}}/api/orders/:id/pay",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":id",
+								"pay"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "0eb8ad7f-5f79-4313-b356-59cd1618f78c"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "720"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2d0-uRtK28zBSHg3Bu3iljp3jiwAavo\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 06:34:48 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Payment processed\",\n    \"data\": {\n        \"id\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n        \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n        \"status\": \"PAID\",\n        \"total\": \"907.99\",\n        \"createdAt\": \"2025-11-28T06:24:37.803Z\",\n        \"items\": [\n            {\n                \"id\": \"388ab987-9822-4f7e-b606-e9585c1488da\",\n                \"orderId\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n                \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                \"quantity\": 1,\n                \"unitPrice\": \"129.99\"\n            },\n            {\n                \"id\": \"bd834640-0a2d-4286-af9c-f291c2dba9fd\",\n                \"orderId\": \"0eb8ad7f-5f79-4313-b356-59cd1618f78c\",\n                \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                \"quantity\": 2,\n                \"unitPrice\": \"389\"\n            }\n        ],\n        \"user\": {\n            \"id\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n            \"name\": \"Grace Hopper\",\n            \"email\": \"grace.hopper@example.com\",\n            \"createdAt\": \"2025-11-28T05:07:43.994Z\"\n        }\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Payment Webhook",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"eventId\": \"evt_12345666\",\n  \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n  \"status\": \"paid\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ttUri}}/api/webhooks/payments",
+					"host": [
+						"{{ttUri}}"
+					],
+					"path": [
+						"api",
+						"webhooks",
+						"payments"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Paid order",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"eventId\": \"evt_12345666\",\n  \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n  \"status\": \"paid\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ttUri}}/api/webhooks/payments",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"webhooks",
+								"payments"
+							]
+						}
+					},
+					"status": "Accepted",
+					"code": 202,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "721"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2d1-ij9vv0MJyk7twIZqfRiPLuUPgkE\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 07:15:19 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Webhook processed\",\n    \"data\": {\n        \"id\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n        \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n        \"status\": \"PAID\",\n        \"total\": \"1685.99\",\n        \"createdAt\": \"2025-11-28T06:48:06.000Z\",\n        \"items\": [\n            {\n                \"id\": \"2f052417-e7cf-4a88-aeb8-21f62d095617\",\n                \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                \"quantity\": 1,\n                \"unitPrice\": \"129.99\"\n            },\n            {\n                \"id\": \"5e1723d1-d7b3-4e3e-9008-455465bd7fd2\",\n                \"orderId\": \"e57c5544-0d6e-48e9-82f8-aa9133167211\",\n                \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                \"quantity\": 4,\n                \"unitPrice\": \"389\"\n            }\n        ],\n        \"user\": {\n            \"id\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n            \"name\": \"Grace Hopper\",\n            \"email\": \"grace.hopper@example.com\",\n            \"createdAt\": \"2025-11-28T05:07:43.994Z\"\n        }\n    }\n}"
+				},
+				{
+					"name": "Failed order",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"eventId\": \"evt_123456555\",\n  \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n  \"status\": \"failed\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ttUri}}/api/webhooks/payments",
+							"host": [
+								"{{ttUri}}"
+							],
+							"path": [
+								"api",
+								"webhooks",
+								"payments"
+							]
+						}
+					},
+					"status": "Accepted",
+					"code": 202,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "722"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2d2-40RO/5dab5nMlC5ltPrC1XUTEdQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 28 Nov 2025 06:46:31 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Webhook processed\",\n    \"data\": {\n        \"id\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n        \"userId\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n        \"status\": \"FAILED\",\n        \"total\": \"907.99\",\n        \"createdAt\": \"2025-11-28T06:16:53.265Z\",\n        \"items\": [\n            {\n                \"id\": \"5c1240e6-0d83-488b-b6b3-7e25aadae275\",\n                \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                \"productId\": \"ad0c4aab-f775-4b91-a0ca-395e3a57b162\",\n                \"quantity\": 1,\n                \"unitPrice\": \"129.99\"\n            },\n            {\n                \"id\": \"5446e581-04eb-4c3d-80c9-9206cc3a787e\",\n                \"orderId\": \"dc0a07fc-b07a-42ae-a98d-5d4b5c639ca4\",\n                \"productId\": \"8c7eea28-bacc-4b88-bb5f-458f57cf7c98\",\n                \"quantity\": 2,\n                \"unitPrice\": \"389\"\n            }\n        ],\n        \"user\": {\n            \"id\": \"912b77b8-a440-4822-8c68-e9aca5a5b847\",\n            \"name\": \"Grace Hopper\",\n            \"email\": \"grace.hopper@example.com\",\n            \"createdAt\": \"2025-11-28T05:07:43.994Z\"\n        }\n    }\n}"
+				}
+			]
+		}
+	]
+}
